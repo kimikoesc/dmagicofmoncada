@@ -30,20 +30,26 @@ function Center({ rank, glyph }: { rank: string; glyph: string }) {
   )
 }
 
-export default function Card({ rank, suit }: CardId) {
-  const { glyph, color, name } = SUITS[suit]
+export function CardFace({ rank, suit }: CardId) {
+  const { glyph, color } = SUITS[suit]
   const label = rank.toUpperCase()
+  return (
+    <div className={`card ${color}`}>
+      <Index label={label} glyph={glyph} corner="tl" />
+      <Center rank={rank} glyph={glyph} />
+      <Index label={label} glyph={glyph} corner="br" />
+    </div>
+  )
+}
+
+export default function Card({ rank, suit }: CardId) {
   return (
     <div className="stage">
       <p className="ask">...is this your card?</p>
-      <div className="scene" role="img" aria-label={`${label} of ${name}`}>
+      <div className="scene" role="img" aria-label={`${rank.toUpperCase()} of ${SUITS[suit].name}`}>
         <div className="turn">
           <div className="back"><CardBack /></div>
-          <div className={`card ${color}`}>
-            <Index label={label} glyph={glyph} corner="tl" />
-            <Center rank={rank} glyph={glyph} />
-            <Index label={label} glyph={glyph} corner="br" />
-          </div>
+          <CardFace rank={rank} suit={suit} />
         </div>
       </div>
     </div>

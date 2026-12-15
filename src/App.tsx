@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Card from './Card'
+import Home from './Home'
 import { parseCard } from './cards'
 
 export default function App() {
@@ -9,6 +10,8 @@ export default function App() {
     if (card) document.title = `${card.rank.toUpperCase()}${card.suit}`
   }, [card])
 
-  // Unknown URL: empty felt, so nothing gives the trick away
-  return card ? <Card {...card} /> : null
+  if (card) return <Card {...card} />
+  if (location.pathname === '/') return <Home />
+  // Any other URL: empty table, so nothing gives the trick away
+  return null
 }

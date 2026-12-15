@@ -6,13 +6,18 @@
   --rouge: #c8102e;
   --hair: #4a2c18;
   --silver: #e4e0d6; /* the king's beard */
-  --walnut: #1e140d;
+  --walnut: #0b0705;
+  --cream: #f3e9d6;
   --red: #c8102e;
   --black: #111;
 }
-html, body, #root { margin: 0; height: 100%; }
-html, body { background: var(--walnut); overflow: hidden; }
-body { background: radial-gradient(ellipse at 50% 40%, #3b2a1d, var(--walnut) 75%); } /* lamp-lit walnut table */
+html, body, #root { margin: 0; min-height: 100%; }
+html { background: var(--walnut); }
+html:has(.stage), html:has(.stage) body { height: 100%; overflow: hidden; } /* the reveal never scrolls */
+body::before { /* dark walnut, vignetted; fixed so it stays put while the home page scrolls */
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 42%, #2a1c12, #140c08 50%, var(--walnut) 100%);
+}
 
 .stage {
   --w: min(calc(var(--u, 1vw) * 82), calc(var(--h, 1dvh) * 64 * 5 / 7)); /* card width */
@@ -24,7 +29,7 @@ body { background: radial-gradient(ellipse at 50% 40%, #3b2a1d, var(--walnut) 75
 }
 
 .ask {
-  margin: 0; color: #f3e9d6; text-align: center; max-width: 92%;
+  margin: 0; color: var(--cream); text-align: center; max-width: 92%;
   font-family: 'Homemade Apple', 'Bradley Hand', 'Segoe Print', cursive;
   font-size: calc(var(--w) * .075); line-height: 1.6;
 }

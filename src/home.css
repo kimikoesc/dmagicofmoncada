@@ -1,0 +1,92 @@
+/* Home page: same dark walnut table as the trick, cream type, green-and-white cards */
+.home {
+  --muted: #a8977f;
+  --rule: rgba(243, 233, 214, .22);
+  --serif: 'EB Garamond', Garamond, Georgia, serif;
+  --display: 'Playfair Display', Didot, Georgia, serif;
+  --hand: 'Homemade Apple', 'Bradley Hand', 'Segoe Print', cursive;
+  max-width: 1080px; margin: 0 auto;
+  padding: clamp(32px, 6vh, 64px) max(20px, env(safe-area-inset-right, 0px)) 64px max(20px, env(safe-area-inset-left, 0px));
+  display: grid; gap: clamp(40px, 6vh, 64px);
+  color: var(--cream); font: 400 clamp(18px, 1.6vw, 21px)/1.65 var(--serif);
+}
+
+/* hero: name on the left, a fanned hand of cards on the right */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 48px; }
+.where { margin: 0; color: var(--muted); font-size: .78em; letter-spacing: .18em; text-transform: uppercase; }
+.hero h1 {
+  margin: 0; font: 700 clamp(46px, 7.4vw, 92px)/.98 var(--display); letter-spacing: -.01em; text-wrap: balance;
+}
+.hero h1 span { font: italic 400 .5em var(--serif); letter-spacing: 0; vertical-align: .18em; margin: 0 .1em; }
+.script { margin: 18px 0 0; font: clamp(19px, 2vw, 25px)/1.6 var(--hand); }
+.lead { margin: 22px 0 0; max-width: 34ch; color: var(--cream); opacity: .85; font-size: 1.12em; }
+
+.fan { --w: clamp(130px, 17vw, 200px); position: relative; height: calc(var(--w) * 1.75); }
+.fan-card {
+  position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 5 / 7; margin-left: calc(var(--w) / -2);
+  border-radius: calc(var(--w) * .05); overflow: hidden; box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
+  transform-origin: 50% 135%; transition: transform .5s cubic-bezier(.3, .7, .2, 1);
+}
+.fan-card svg { display: block; width: 100%; height: 100%; }
+.fan-card .card { position: absolute; inset: 0; border-radius: inherit; font-family: Georgia, 'Times New Roman', serif; }
+.fan-card:nth-child(1) { transform: rotate(-16deg); }
+.fan-card:nth-child(2) { transform: rotate(-3deg); }
+.fan-card:nth-child(3) { transform: rotate(12deg); }
+.fan:hover .fan-card:nth-child(1) { transform: rotate(-22deg); }
+.fan:hover .fan-card:nth-child(3) { transform: rotate(18deg) translateY(-8px); }
+
+/* three quick facts between hairlines */
+.facts {
+  list-style: none; margin: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  border-block: 1px solid var(--rule); text-align: center; color: var(--muted); font-size: .9em;
+}
+.facts b { display: block; white-space: nowrap; color: var(--cream); font: 700 clamp(30px, 4vw, 44px)/1.1 var(--display); margin-bottom: 4px; }
+
+/* three chapters, framed like the double rule on the card back */
+.chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.chapter {
+  padding: 30px 26px 28px; border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -7px;
+  display: grid; gap: 10px; align-content: start;
+}
+.chapter h2 { margin: 0; font: 700 clamp(24px, 2.3vw, 28px)/1.15 var(--display); }
+.chapter p:last-child { margin: 4px 0 0; max-width: 46ch; }
+
+/* photos: old prints on cream card stock */
+.photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; padding-block: 8px; }
+.photos figure {
+  margin: 0; width: min(100%, 420px); padding: 14px 14px 46px; background: var(--paper);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .6), 0 2px 4px rgba(0, 0, 0, .4);
+}
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 1197 / 1503; object-fit: cover; filter: sepia(.12); }
+
+/* contact: plain links on hairlines, no boxes */
+.contact { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.contact h2 { margin: 0; font: 700 clamp(30px, 3.6vw, 44px)/1.1 var(--display); text-wrap: balance; }
+.contact > p { margin: 0; color: var(--muted); }
+.contact-links { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; }
+.contact-links a {
+  display: grid; gap: 4px; padding: 4px 36px; color: var(--cream); text-decoration: none; overflow-wrap: anywhere;
+  font-size: 1.15em;
+}
+.contact-links a + a { border-left: 1px solid var(--rule); }
+.contact-links a b { font-weight: 400; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; padding-bottom: 2px; }
+.contact-links a:hover b { background-size: 100% 1px; }
+.contact-links a span { color: var(--muted); font-size: .62em; letter-spacing: .18em; text-transform: uppercase; }
+.contact-links a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+.sign-off { display: grid; justify-items: center; gap: 10px; color: var(--muted); font-size: .85em; letter-spacing: .14em; text-transform: uppercase; }
+.sign-off svg { width: 64px; height: 64px; }
+.sign-off p { margin: 0; }
+
+@media (max-width: 980px) {
+  .chapters { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .fan { order: -1; --w: clamp(110px, 32vw, 150px); margin-bottom: 16px; }
+  .facts { gap: 12px; font-size: .78em; }
+  .facts b { font-size: clamp(22px, 6.4vw, 30px); }
+  .contact-links a { padding-inline: 18px; }
+  .contact-links a + a { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fan-card { transition: none; } }
