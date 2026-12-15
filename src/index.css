@@ -1,10 +1,18 @@
 :root {
-  --felt: #0d3b26;   /* deep forest green: page and card back */
+  --felt: #0d3b26;   /* deep forest green: card back field */
+  --paper: #fbf8f0;  /* card stock */
+  --ochre: #d1a243;  /* court card crowns and trims */
+  --skin: #f4dcc2;
+  --rouge: #c8102e;
+  --hair: #4a2c18;
+  --silver: #e4e0d6; /* the king's beard */
+  --walnut: #1e140d;
   --red: #c8102e;
   --black: #111;
 }
 html, body, #root { margin: 0; height: 100%; }
-html, body { background: #000; overflow: hidden; }
+html, body { background: var(--walnut); overflow: hidden; }
+body { background: radial-gradient(ellipse at 50% 40%, #3b2a1d, var(--walnut) 75%); } /* lamp-lit walnut table */
 
 .stage {
   --w: min(calc(var(--u, 1vw) * 82), calc(var(--h, 1dvh) * 64 * 5 / 7)); /* card width */
@@ -16,9 +24,9 @@ html, body { background: #000; overflow: hidden; }
 }
 
 .ask {
-  margin: 0; color: #fff; text-align: center; max-width: 92%;
-  font-family: 'Dancing Script', 'Snell Roundhand', 'Apple Chancery', 'Segoe Script', 'Brush Script MT', cursive;
-  font-size: calc(var(--w) * .11);
+  margin: 0; color: #f3e9d6; text-align: center; max-width: 92%;
+  font-family: 'Homemade Apple', 'Bradley Hand', 'Segoe Print', cursive;
+  font-size: calc(var(--w) * .075); line-height: 1.6;
 }
 
 .scene { width: var(--w); aspect-ratio: 5 / 7; perspective: calc(var(--w) * 3); }
@@ -32,21 +40,10 @@ html, body { background: #000; overflow: hidden; }
   box-shadow: 0 1.5vh 4vh rgba(0, 0, 0, .45);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.card { background: #fff; }
-.back {
-  transform: rotateY(180deg); background-color: var(--felt);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 4.5%),
-    repeating-linear-gradient(-45deg, rgba(255,255,255,.14) 0 2px, transparent 2px 4.5%);
-  border: calc(var(--w) * .045) solid #fff; box-sizing: border-box;
-  display: grid; place-items: center;
-}
-.mono {
-  display: grid; place-items: center; width: calc(var(--w) * .46); aspect-ratio: 1; border-radius: 50%;
-  background: var(--felt); color: #fff; border: calc(var(--w) * .012) solid rgba(255,255,255,.85);
-  box-shadow: 0 0 0 calc(var(--w) * .015) var(--felt), 0 0 0 calc(var(--w) * .027) rgba(255,255,255,.55);
-  font: 700 calc(var(--w) * .19) / 1 Georgia, 'Times New Roman', serif; letter-spacing: .04em; padding-left: .04em;
-}
+.card { background: linear-gradient(160deg, #fff, var(--paper)); }
+.back { transform: rotateY(180deg); background: var(--paper); overflow: hidden; }
+.back-art { display: block; width: 100%; height: 100%; }
+.back-dm { font: 700 26px/1 'Playfair Display', Didot, Georgia, serif; letter-spacing: -.02em; }
 @keyframes turn { to { transform: rotateY(0deg); } }
 @media (prefers-reduced-motion: reduce) {
   .turn { animation-duration: .01s; animation-delay: 0s; }
@@ -57,14 +54,12 @@ html, body { background: #000; overflow: hidden; }
 .idx { position: absolute; top: 3%; left: 5%; text-align: center; line-height: .95; }
 .idx.br { top: auto; left: auto; bottom: 3%; right: 5%; transform: rotate(180deg); }
 .idx b { display: block; font-size: calc(var(--w) * .15); font-weight: 700; }
-.idx i { display: block; font-style: normal; font-size: calc(var(--w) * .14); }
-.pip { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--w) * .22); line-height: 1; }
+.idx i { display: block; font-style: normal; font-size: calc(var(--w) * .16); }
+.pip { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--w) * .25); line-height: 1; }
 .pip.upside { transform: translate(-50%, -50%) rotate(180deg); }
-.ace { font-size: calc(var(--w) * .6); }
+.ace { font-size: calc(var(--w) * .7); }
 .face {
-  position: absolute; inset: 17% 18%; border: calc(var(--w) * .008) solid currentColor;
-  border-radius: calc(var(--w) * .02);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  position: absolute; inset: 15% 17%; border: calc(var(--w) * .008) solid var(--black);
+  border-radius: calc(var(--w) * .015); overflow: hidden;
 }
-.face b { font-size: calc(var(--w) * .42); }
-.face i { font-style: normal; font-size: calc(var(--w) * .26); }
+.face svg { display: block; width: 100%; height: 100%; }

@@ -10,7 +10,7 @@ export const SUITS: Record<SuitKey, { glyph: string; color: 'red' | 'black'; nam
   s: { glyph: '♠︎', color: 'black', name: 'Spades' },
 }
 
-const L = 0.28, C = 0.5, R = 0.72, T = 0.2, M = 0.5, B = 0.8
+const L = 0.32, C = 0.5, R = 0.68, T = 0.2, M = 0.5, B = 0.8
 export const PIPS: Record<string, [number, number][]> = {
   2: [[C, T], [C, B]],
   3: [[C, T], [C, M], [C, B]],

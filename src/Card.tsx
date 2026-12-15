@@ -1,3 +1,5 @@
+import CardBack from './CardBack'
+import Court from './Court'
 import { SUITS, PIPS, type CardId } from './cards'
 
 function Index({ label, glyph, corner }: { label: string; glyph: string; corner: 'tl' | 'br' }) {
@@ -9,13 +11,12 @@ function Index({ label, glyph, corner }: { label: string; glyph: string; corner:
   )
 }
 
-function Center({ rank, label, glyph }: { rank: string; label: string; glyph: string }) {
+function Center({ rank, glyph }: { rank: string; glyph: string }) {
   if (rank === 'a') return <span className="pip ace" style={{ left: '50%', top: '50%' }}>{glyph}</span>
   if ('jqk'.includes(rank))
     return (
       <div className="face">
-        <b>{label}</b>
-        <i>{glyph}</i>
+        <Court rank={rank} glyph={glyph} />
       </div>
     )
   return (
@@ -37,10 +38,10 @@ export default function Card({ rank, suit }: CardId) {
       <p className="ask">...is this your card?</p>
       <div className="scene" role="img" aria-label={`${label} of ${name}`}>
         <div className="turn">
-          <div className="back"><span className="mono">DM</span></div>
+          <div className="back"><CardBack /></div>
           <div className={`card ${color}`}>
             <Index label={label} glyph={glyph} corner="tl" />
-            <Center rank={rank} label={label} glyph={glyph} />
+            <Center rank={rank} glyph={glyph} />
             <Index label={label} glyph={glyph} corner="br" />
           </div>
         </div>
