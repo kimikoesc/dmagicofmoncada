@@ -17,7 +17,7 @@ export default function Home() {
       <header className="hero">
         <div className="hero-text">
           <h1>D'Magic <span>of</span> Moncada</h1>
-          <p className="script">close-up magic · Okinawa</p>
+          <p className="script">close-up magic in Okinawa</p>
           <p className="lead">
             Meet David. {YEARS} years of sleight of hand, from a magic shop in Queens, New York to performing all
             around the world.
